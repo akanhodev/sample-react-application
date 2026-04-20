@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Child from "./Child";
+import List from "./List";
 
-function App() {
+export default function App() {
+  const [count, setCount] = useState(0);
+  const [items, setItems] = useState(["Apple", "Banana", "Orange"]);
+
+  const addItem = () => {
+    setItems([...items, "New Item"]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ padding: "20px" }}>
+      <h1>React Debugging App</h1>
+
+      <h2>Counter Section</h2>
+      <Child count={count} />
+
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+
+      <h2>List Section</h2>
+      <List items={items} />
+
+      <button onClick={addItem}>Add Item</button>
     </div>
   );
 }
-
-export default App;
